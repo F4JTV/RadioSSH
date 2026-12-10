@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.radiossh.RadioSSH</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>RadioSSH</name>
+  <summary>Remote shell over AX.25 packet radio with a built-in modem</summary>
+  <description>
+    <p>
+      A terminal session between amateur radio stations over AX.25 connected
+      mode: the client opens a shell on a remote station, the server gives one.
+      The default mode is in clear text, as amateur radio rules require, with
+      Ed25519 signatures or challenge-response passwords for the login and
+      optional deflate compression. A real SSH session can be carried instead
+      where encryption is permitted.
+    </p>
+    <p>
+      The modem is Dire Wolf, compiled into the program: a sound card and a
+      PTT line are all the hardware needed.
+    </p>
+  </description>
+  <launchable type="desktop-id">radiossh.desktop</launchable>
+  <categories>
+    <category>Network</category>
+    <category>HamRadio</category>
+  </categories>
+  <releases>
+    <release version="@PROJECT_VERSION@" date="@RADIOSSH_RELEASE_DATE@"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

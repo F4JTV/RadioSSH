@@ -1,0 +1,12 @@
+#!/bin/sh
+# The settings in /etc/RadioSSH (accounts, host key) are kept on remove and
+# deleted on purge.
+set -e
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    command -v udevadm >/dev/null 2>&1 && udevadm control --reload-rules >/dev/null 2>&1 || true
+    [ -d /run/systemd/system ] && systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+if [ "$1" = "purge" ]; then
+    rm -rf /etc/RadioSSH /var/lib/RadioSSH
+fi
+exit 0

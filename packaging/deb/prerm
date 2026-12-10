@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stop the headless server before its program goes away.
+set -e
+if [ "$1" = "remove" ] && [ -d /run/systemd/system ]; then
+    systemctl stop radiossh-server.service >/dev/null 2>&1 || true
+fi
+exit 0

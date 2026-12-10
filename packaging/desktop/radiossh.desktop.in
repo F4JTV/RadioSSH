@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=RadioSSH
+GenericName=Packet radio remote shell
+GenericName[fr]=Shell distant par radio packet
+Comment=Remote shell between stations over AX.25 packet radio, with a built-in Dire Wolf modem
+Comment[fr]=Shell distant entre stations par radio packet AX.25, avec un modem Dire Wolf intégré
+Exec=@BINDIR@/radiossh
+Icon=radiossh
+Terminal=false
+Categories=Network;RemoteAccess;HamRadio;Qt;
+Keywords=ssh;shell;terminal;packet;radio;AX.25;amateur;ham;modem;
+StartupNotify=true
+StartupWMClass=radiossh

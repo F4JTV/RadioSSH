@@ -1,0 +1,47 @@
+.TH RADIOSSH 1 "December 2026" "RadioSSH 1.0.0" "Amateur radio"
+.SH NAME
+radiossh \- remote shell over AX.25 packet radio, with a built-in modem
+.SH SYNOPSIS
+.B radiossh
+[\fB\-\-modem\-conf\fR \fIfile\fR] [\fB\-\-no\-modem\fR]
+.SH DESCRIPTION
+.B radiossh
+opens a terminal session on a remote amateur radio station over AX.25
+connected mode, and can act as the server of such sessions.
+The modem is Dire Wolf, compiled into the program: a sound card and a PTT
+line are all the hardware needed.
+.PP
+The default session is in clear text, as amateur radio rules require.
+The login is proved without sending any secret: an Ed25519 signature with
+the station key, or a challenge-response password (SCRAM-SHA-256).
+The server proves its identity with its host key, checked on first use.
+Terminal output may be compressed (deflate).
+In line mode a whole line leaves in one transmission and the server
+removes the shell's echo; in full mode every key goes to the shell, for
+full-screen programs.
+.PP
+Where encryption is permitted, the SSH mode carries a real SSH session
+(libssh) to the server, which relays it to its SSH daemon.
+.SH OPTIONS
+.TP
+.BI \-\-modem\-conf " file"
+Start the modem with this direwolf.conf instead of the settings.
+.TP
+.B \-\-no\-modem
+Do not start the modem (TCP connections only).
+.SH FILES
+.TP
+.I ~/.config/RadioSSH/config.json
+Settings and connection profiles.
+.TP
+.I ~/.config/RadioSSH/client_key
+The station key (secret; the public part is shown on the Keys page).
+.TP
+.I ~/.config/RadioSSH/known_servers
+Host keys of the servers accepted.
+.TP
+.I ~/.config/RadioSSH/accounts.json
+Accounts of this station's server.
+.SH SEE ALSO
+.BR radiossh\-server (1),
+.BR direwolf (1)

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Reload the udev rules so a CM108 sound card plugged in after the install
+# gets the right permissions without a reboot, and let systemd see the
+# radiossh-server unit (it is not enabled: the operator does that once the
+# configuration is in place).
+set -e
+if [ "$1" = "configure" ]; then
+    if command -v udevadm >/dev/null 2>&1; then
+        udevadm control --reload-rules >/dev/null 2>&1 || true
+        udevadm trigger --subsystem-match=hidraw >/dev/null 2>&1 || true
+    fi
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+    fi
+    mkdir -p /etc/RadioSSH /var/lib/RadioSSH
+    chmod 700 /etc/RadioSSH
+fi
+exit 0

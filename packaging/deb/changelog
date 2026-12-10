@@ -1,0 +1,9 @@
+radiossh (1.0.0) unstable; urgency=medium
+
+  * First release: remote shell over AX.25 connected mode with an embedded
+    Dire Wolf 1.8 modem. Clear-text shell with Ed25519 or challenge-response
+    password authentication, deflate compression, line and full terminal
+    modes; optional real SSH carried to the server's sshd (libssh).
+  * Server in the application and headless (radiossh-server, systemd unit).
+
+ -- RadioSSH Community <noreply@radiossh.invalid>  Thu, 10 Dec 2026 10:00:00 +0100

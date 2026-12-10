@@ -1,0 +1,33 @@
+# radiossh-server - the RadioSSH server without a window.
+#
+# Settings in /etc/RadioSSH (config.json, accounts.json, the host key),
+# working data in /var/lib/RadioSSH.  Prepare them once:
+#
+#   sudo XDG_CONFIG_HOME=/etc radiossh-server --init --callsign F4ABC-10
+#   sudo XDG_CONFIG_HOME=/etc radiossh-server --add-user NAME --callsigns 'F4XYZ-*' --system-user NAME
+#   sudo XDG_CONFIG_HOME=/etc radiossh-server --passwd NAME
+#   (edit /etc/RadioSSH/config.json: sound card, PTT)
+#   sudo systemctl enable --now radiossh-server
+#
+# Run as root so each account's shell can run as its own system user; the
+# server refuses an account that names none.  To run it as one user
+# instead, add User= and Group=audio and keep that user's settings in its
+# own home (remove the Environment lines).
+
+[Unit]
+Description=RadioSSH server (remote shell over AX.25 packet radio)
+Documentation=man:radiossh-server(1)
+After=sound.target network.target
+Wants=sound.target
+
+[Service]
+Type=simple
+Environment=XDG_CONFIG_HOME=/etc
+Environment=XDG_DATA_HOME=/var/lib
+ExecStart=@BINDIR@/radiossh-server
+Restart=on-failure
+RestartSec=15
+SupplementaryGroups=audio dialout
+
+[Install]
+WantedBy=multi-user.target

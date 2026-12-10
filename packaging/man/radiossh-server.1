@@ -1,0 +1,66 @@
+.TH RADIOSSH-SERVER 1 "December 2026" "RadioSSH 1.0.0" "Amateur radio"
+.SH NAME
+radiossh-server \- RadioSSH server without a window
+.SH SYNOPSIS
+.B radiossh-server
+[\fIoptions\fR]
+.SH DESCRIPTION
+Listens on an AX.25 callsign through the embedded Dire Wolf modem (and
+optionally on TCP), authenticates the calling stations and gives each a
+shell behind a pseudo terminal, or relays its SSH mode to the local SSH
+daemon. It reads the same config.json and accounts.json as the application.
+.SH OPTIONS
+.TP
+.BI \-\-config " file"
+Settings file (default: config.json in the settings folder).
+.TP
+.BI \-\-modem\-conf " file"
+Start the modem with this direwolf.conf.
+.TP
+.B \-\-no\-modem
+TCP only.
+.TP
+.BI \-\-callsign " call"
+Server callsign, for example F4ABC-10.
+.TP
+.BI \-\-tcp " [address:]port"
+Also listen on TCP (HAMNET, LAN).
+.TP
+.B \-\-init
+Write a starting config.json with the server on, and exit.
+.TP
+.B \-\-show\-hostkey
+Print the host key fingerprint, and exit.
+.TP
+.B \-\-list\-users
+List the accounts, and exit.
+.TP
+.BI \-\-add\-user " name"
+Create or update an account, with
+.BI \-\-callsigns " list"
+(comma separated, CALL-* for any SSID),
+.BI \-\-system\-user " user"
+and
+.BI \-\-shell " program"
+\&.
+.TP
+.BI \-\-passwd " name"
+Set the password of an account, asked on the terminal.
+.TP
+.BI \-\-add\-key " name key..."
+Add a public key (rsh-ed25519 ...) to an account.
+.TP
+.BI \-\-del\-user " name"
+Remove an account.
+.SH SERVICE
+The package installs
+.I radiossh-server.service
+with its settings in
+.I /etc/RadioSSH
+(XDG_CONFIG_HOME=/etc). Prepare them with the same options prefixed by
+XDG_CONFIG_HOME=/etc, then
+.B systemctl enable \-\-now radiossh\-server.
+Run as root, the server requires every account to name the system user its
+shell runs as.
+.SH SEE ALSO
+.BR radiossh (1)

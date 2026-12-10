@@ -1,0 +1,2 @@
+// Windows resources: the program icon (Explorer, taskbar) and version info.
+IDI_ICON1 ICON "radiossh.ico"
